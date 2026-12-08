@@ -1,0 +1,95 @@
+LABEL,TEXT
+LEGITIMATE,"Hey, I will reach home in about 20 minutes."
+LEGITIMATE,Can you call me when you are free?
+LEGITIMATE,Your appointment is confirmed for Monday at 10 AM.
+LEGITIMATE,Your hospital appointment has been rescheduled to Friday.
+LEGITIMATE,Your electricity service request has been registered.
+LEGITIMATE,Your broadband connection is now active.
+LEGITIMATE,Your mobile recharge was successful.
+LEGITIMATE,Your train ticket booking is confirmed.
+LEGITIMATE,Your flight check-in is now open.
+LEGITIMATE,Your hotel reservation has been confirmed.
+LEGITIMATE,Your library book is due for return tomorrow.
+LEGITIMATE,Your exam hall ticket is available on the college portal.
+LEGITIMATE,Your salary slip for November is ready.
+LEGITIMATE,Your loan application has been received for review.
+LEGITIMATE,Your insurance policy document is available.
+LEGITIMATE,Your credit card statement has been generated.
+LEGITIMATE,Your ATM withdrawal of Rs 2000 was successful.
+LEGITIMATE,Your UPI payment to Ravi was successful.
+LEGITIMATE,Your monthly water bill has been generated.
+LEGITIMATE,Your gas cylinder booking is confirmed.
+LEGITIMATE,Your grocery order will arrive this evening.
+LEGITIMATE,The courier delivery was completed successfully.
+LEGITIMATE,Your return request has been approved.
+LEGITIMATE,Your refund has been credited to the original payment method.
+LEGITIMATE,Your password was changed successfully.
+LEGITIMATE,Your email address has been updated.
+LEGITIMATE,Your application has been submitted successfully.
+LEGITIMATE,The meeting has been moved to 3 PM tomorrow.
+LEGITIMATE,Please bring your identity card to the office.
+LEGITIMATE,Your internet data pack expires tomorrow.
+LEGITIMATE,Your subscription will renew on the scheduled date.
+LEGITIMATE,Your service technician is scheduled to visit tomorrow.
+SPAM,Try our new restaurant menu this weekend with exciting meal options.
+SPAM,Join our weekend fitness program and explore membership plans.
+SPAM,Enroll today in our online cooking classes.
+SPAM,Discover new home decor collections at our showroom.
+SPAM,Our annual furniture sale starts this Friday.
+SPAM,Get special prices on selected smartphones this week.
+SPAM,Explore our new range of kitchen appliances.
+SPAM,Register for our free introductory language workshop.
+SPAM,Enjoy seasonal offers on travel packages.
+SPAM,Visit our store for the latest footwear collection.
+SPAM,Upgrade your home with our new furniture range.
+SPAM,Our beauty and skincare products are now on sale.
+SPAM,Subscribe to our newsletter for weekly product updates.
+SPAM,Join our photography course starting next month.
+SPAM,Special weekend prices are available on selected groceries.
+SPAM,Explore our new collection of watches and accessories.
+SPAM,Book your holiday package early and explore our travel deals.
+SPAM,Our music academy is accepting new student registrations.
+SPAM,Get promotional offers on annual gym memberships.
+SPAM,Check out our latest collection of books and stationery.
+SPAM,Upgrade your mobile plan with our latest promotional packages.
+SPAM,Our new bakery menu is now available.
+SPAM,Enjoy special prices on selected household products.
+SPAM,Register now for our upcoming career guidance webinar.
+SPAM,Discover attractive deals on educational courses.
+SPAM,Shop our new collection of bags and accessories.
+SPAM,Our annual membership sale is now live.
+SPAM,Try our premium streaming plan with a special introductory offer.
+SPAM,Explore exciting offers on sports equipment.
+SPAM,Our summer clothing collection has arrived.
+SPAM,Visit our website to explore this month's promotional catalogue.
+SMISHING,Your bank account is at risk. Share your OTP to stop the transaction.
+SMISHING,We detected suspicious activity. Enter your banking password at this link.
+SMISHING,Your UPI account will be disabled. Send your PIN to reactivate it.
+SMISHING,Your debit card is blocked. Click this link to restore access.
+SMISHING,A payment refund is waiting. Enter your card number and CVV to receive it.
+SMISHING,A fake electricity provider threatens immediate disconnection and directs you to an unverified payment page.
+SMISHING,A fake courier message claims your parcel is held and asks for card details on an unverified website.
+SMISHING,You have won a cash prize. Pay the processing fee to claim it.
+SMISHING,Your bank KYC is incomplete. Upload your identity documents using this link.
+SMISHING,Your account has unusual login activity. Confirm your password immediately.
+SMISHING,Your SIM card will be deactivated. Share the OTP sent to your phone.
+SMISHING,A fraudulent rewards message impersonating a bank asks you to enter your card number and CVV on an unverified website.
+SMISHING,Your tax refund is ready. Provide your bank login details to receive payment.
+SMISHING,A suspicious UPI request is pending. Enter your PIN to cancel it.
+SMISHING,Your online banking access is suspended. Verify your credentials through this link.
+SMISHING,Your delivery address is incorrect. Submit your personal details at this link.
+SMISHING,Your mobile number has won a lottery. Pay the registration charge now.
+SMISHING,Your bank needs immediate verification. Reply with the OTP to prevent account closure.
+SMISHING,A fraudulent insurance agent demands an advance payment through an unverified link to release a fake claim.
+SMISHING,Your payment failed. Re-enter your UPI PIN on this page to receive a refund.
+SMISHING,Your account will be frozen unless you confirm your card details immediately.
+SMISHING,A loan has been approved in your name. Pay an advance fee to receive it.
+SMISHING,A fake customs notice demands an unexpected payment through an unverified link to release a parcel.
+SMISHING,Your bank security team needs your password to investigate a transaction.
+SMISHING,You have been selected for a government grant. Pay a fee to release the funds.
+SMISHING,Your wallet is restricted. Share your OTP to restore your balance.
+SMISHING,Your account verification failed. Open this link and submit your banking credentials.
+SMISHING,Your card has been used for an unknown purchase. Enter your CVV to cancel it.
+SMISHING,Your reward cannot be transferred until you provide your bank account details.
+SMISHING,Your bank account is scheduled for closure. Verify your identity through this link.
+SMISHING,Your mobile banking access will expire. Confirm your login details immediately.

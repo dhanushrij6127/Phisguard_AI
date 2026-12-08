@@ -1,0 +1,91 @@
+﻿LABEL,TEXT
+legitimate,Your NEFT transfer has been credited to the beneficiary account.
+legitimate,Your monthly water consumption bill is available online.
+legitimate,The bank has received your cheque for processing.
+legitimate,Your standing instruction was executed successfully today.
+legitimate,Your debit card replacement request has been accepted.
+legitimate,Your mutual fund SIP instalment was processed successfully.
+legitimate,The minimum amount due on your card has been received.
+legitimate,Your gas cylinder booking has been confirmed.
+legitimate,Your broadband plan renewal is complete.
+legitimate,Your mobile number was updated in your customer profile.
+legitimate,The deposit for your booking has been received.
+legitimate,Your recurring deposit instalment was collected today.
+legitimate,Your merchant refund is being processed by the bank.
+legitimate,Your vehicle registration appointment is confirmed.
+legitimate,Your library membership renewal is complete.
+legitimate,Your online order is ready for store collection.
+legitimate,The technician visit for your connection is scheduled.
+legitimate,Your exam application fee has been received.
+legitimate,Your pension contribution has been credited.
+legitimate,Your card statement generation is complete.
+legitimate,Your recurring payment instruction was cancelled.
+legitimate,Your train reservation has been added to your itinerary.
+legitimate,Your service ticket has been resolved by our support team.
+legitimate,Your prepaid meter has been topped up successfully.
+legitimate,Your broadband outage complaint has been closed.
+legitimate,Your loan repayment schedule is available in the app.
+legitimate,Your purchase invoice has been generated.
+legitimate,Your account nominee details were updated.
+legitimate,Your health insurance claim has been received for review.
+legitimate,Your order has reached the destination sorting facility.
+smishing,Final warning: validate your bank profile at this link to stop account closure.
+smishing,Your card has been flagged. Send the one-time code to unlock transactions.
+smishing,Customs has stopped your shipment. Pay the outstanding amount using this URL.
+smishing,Your reward points are expiring. Sign in here with your banking password.
+smishing,An unknown device accessed your wallet. Enter your PIN to reverse the activity.
+smishing,Your tax record is incomplete. Upload your identity and bank details now.
+smishing,Your electricity meter will be disabled. Settle the bill through this link.
+smishing,Your parcel address is incorrect. Pay a correction charge to continue delivery.
+smishing,Your account security check failed. Reply with the OTP you just received.
+smishing,Your mobile number will lose banking access unless you update KYC here.
+smishing,Your card refund is waiting. Provide the CVV to release the money.
+smishing,Your digital wallet has been frozen. Confirm your credentials on this page.
+smishing,Your insurance payout is approved. Pay a clearance charge to receive it.
+smishing,Your bank access will be terminated. Confirm your login details immediately.
+smishing,Your toll penalty is unpaid. Use this link to avoid further action.
+smishing,Your SIM ownership needs confirmation. Submit your ID details today.
+smishing,Your online payment is being reversed. Enter your UPI PIN to continue.
+smishing,Your delivery could not be completed. Pay the redirection charge here.
+smishing,Your credit limit is ready. Submit your card details to activate it.
+smishing,Your account has a pending security alert. Open this link to restore access.
+smishing,Your scholarship payment is held. Send your bank credentials for release.
+smishing,Your digital KYC expires today. Verify your identity through this page.
+smishing,Your bank detected a blocked transfer. Share your OTP with support to cancel it.
+smishing,Your package is awaiting clearance. Enter card details to pay the fee.
+smishing,Your subscription refund is pending. Log in through this link to claim it.
+smishing,Your account will be permanently restricted unless you confirm your password.
+smishing,Your payment account needs reactivation. Enter your PIN at this website.
+smishing,Your vehicle fine is overdue. Pay immediately using the attached link.
+smishing,Your credit card has an unauthorised charge. Verify details to dispute it.
+smishing,Your bank profile is locked. Submit your password and OTP to restore access.
+spam,Flash sale on kitchen appliances this weekend at participating stores.
+spam,Register for our free online cooking demonstration this Saturday.
+spam,New arrivals in men's footwear are now available at special prices.
+spam,Refer a friend and enjoy shopping vouchers on your next visit.
+spam,Celebrate the season with discounted furniture and home accessories.
+spam,Get a complimentary gift with selected beauty product purchases.
+spam,Our travel desk has special holiday packages for the winter season.
+spam,Join our fitness club this month and receive a joining discount.
+spam,Fresh styles have arrived in our latest summer catalogue.
+spam,Order two pizzas and receive a complimentary side dish today.
+spam,Explore discounted prices on selected laptops this week.
+spam,Our store anniversary event includes special member offers.
+spam,Sign up for updates about upcoming entertainment events.
+spam,Enjoy a special introductory price on our language course.
+spam,New collection of handbags now available in our online shop.
+spam,Book your weekend stay with our seasonal hospitality offer.
+spam,Save on selected home cleaning products during our promotion.
+spam,Visit our showroom to explore the latest furniture designs.
+spam,Get a bonus loyalty stamp with every qualifying purchase.
+spam,Limited-time prices are available on our gardening range.
+spam,Discover our latest music and entertainment subscription plans.
+spam,Take advantage of our festive bakery collection this week.
+spam,Selected sports equipment is now available at reduced prices.
+spam,Join our rewards club and receive monthly shopping updates.
+spam,Enjoy a special menu offer at our restaurant this evening.
+spam,Browse discounted stationery and school supplies online.
+spam,Our new skincare range is available with launch offers.
+spam,Upgrade your kitchen with this month's appliance promotion.
+spam,Weekend deals are now live across our fashion categories.
+spam,Explore our latest home improvement offers in store.

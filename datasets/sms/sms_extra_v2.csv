@@ -1,0 +1,150 @@
+LABEL,TEXT
+legitimate,Your electricity bill payment of Rs 1240 was successful.
+legitimate,Your mobile recharge has been completed successfully.
+legitimate,Your UPI transfer of Rs 450 to Arun was successful.
+legitimate,Your order has been confirmed and is being prepared.
+legitimate,Your train ticket booking is confirmed.
+legitimate,Your appointment has been scheduled for tomorrow.
+legitimate,Your monthly internet bill has been paid successfully.
+legitimate,Your account statement for November is ready.
+legitimate,Your debit card was used for a purchase of Rs 890.
+legitimate,Your refund of Rs 650 has been credited to your account.
+legitimate,Your salary for this month has been credited.
+legitimate,Your insurance premium payment was received.
+legitimate,Your loan application has been received for processing.
+legitimate,Your service request number 48291 has been registered.
+legitimate,Your package has arrived at the destination city.
+legitimate,Your delivery is scheduled between 2 PM and 5 PM.
+legitimate,Your order has been delivered successfully.
+legitimate,Your UPI payment to the merchant was completed.
+legitimate,Your wallet balance has been updated after recharge.
+legitimate,Your fixed deposit account has been opened successfully.
+legitimate,Your bank statement is available in your mobile banking app.
+legitimate,Your electricity connection request has been approved.
+legitimate,Your broadband plan renewal was successful.
+legitimate,Your water bill payment has been received.
+legitimate,Your ticket cancellation request has been processed.
+legitimate,Your exam registration payment was successful.
+legitimate,Your college fee payment has been received.
+legitimate,Your appointment reminder is for 10 AM tomorrow.
+legitimate,Your prescription is ready for collection.
+legitimate,Your package pickup has been scheduled.
+legitimate,Your transaction reference number is 783421.
+legitimate,Your credit card payment has been received.
+legitimate,Your order has been packed and handed to the courier.
+legitimate,Your mobile data plan is now active.
+legitimate,Your subscription renewal payment was successful.
+legitimate,Your bank transfer to the registered beneficiary is complete.
+legitimate,Your cashback of Rs 45 has been credited.
+legitimate,Your request to update your email address is complete.
+legitimate,Your account profile was updated successfully.
+legitimate,Your monthly statement has been generated.
+legitimate,Your gas booking has been confirmed.
+legitimate,Your bus ticket has been booked successfully.
+legitimate,Your payment receipt is available in your account.
+legitimate,Your parcel tracking status has changed to in transit.
+legitimate,Your debit card purchase was approved.
+legitimate,Your loan repayment has been received.
+legitimate,Your service appointment is confirmed for Friday.
+legitimate,Your order is ready for pickup at the store.
+legitimate,Your recharge transaction has been completed.
+smishing,Your bank account will be blocked today. Send your OTP to restore access.
+smishing,Your KYC has expired. Enter your banking password at this link immediately.
+smishing,Your refund is waiting. Share your UPI PIN to receive the money.
+smishing,Unusual activity detected. Click here and enter your card details.
+smishing,Your account will be suspended unless you verify your identity now.
+smishing,Your parcel is held. Pay the release fee through this link.
+smishing,Your bank access is restricted. Reply with your OTP to unlock it.
+smishing,Your debit card will be deactivated. Confirm your CVV immediately.
+smishing,Your payment failed. Open this link and enter your UPI PIN.
+smishing,Your account has been selected for verification. Submit your password here.
+smishing,Your SIM will be disconnected unless you update your KYC through this link.
+smishing,Your bank account is frozen. Share your OTP with our support team.
+smishing,Your electricity service will be disconnected. Pay the overdue fee using this link.
+smishing,Your delivery is cancelled. Enter your card number to reschedule it.
+smishing,Your tax refund is pending. Provide your bank login details to claim it.
+smishing,Your account will close within 24 hours. Verify your credentials now.
+smishing,Your wallet is blocked. Send your PIN to reactivate it.
+smishing,Your card has been suspended. Click here to confirm your identity.
+smishing,Your bank transfer is on hold. Share the OTP sent to your phone.
+smishing,Your package cannot be delivered. Pay the customs charge through this link.
+smishing,Your KYC update failed. Enter your password to prevent account closure.
+smishing,Your account has suspicious activity. Submit your card details immediately.
+smishing,Your reward cannot be credited until you provide your bank password.
+smishing,Your UPI account is locked. Share your PIN to restore transactions.
+smishing,Your bank account will be disabled tonight. Verify your details now.
+smishing,Your loan approval is pending. Pay the processing fee through this link.
+smishing,Your credit card will be blocked. Confirm your CVV to continue.
+smishing,Your account verification is incomplete. Enter your OTP at this link.
+smishing,Your parcel is held at customs. Pay now to avoid return.
+smishing,Your refund failed. Click this link and provide your banking credentials.
+smishing,Your mobile banking access expires today. Submit your login details.
+smishing,Your account has been flagged. Reply with your one time password.
+smishing,Your bank profile is suspended. Open this link to reactivate it.
+smishing,Your payment is being reversed. Enter your UPI PIN to confirm.
+smishing,Your insurance claim is blocked. Share your OTP to release the amount.
+smishing,Your account will be permanently closed unless you verify it immediately.
+smishing,Your card transaction is pending. Enter your CVV using this link.
+smishing,Your delivery address is invalid. Submit your card details to update it.
+smishing,Your bank account requires urgent verification. Provide your password now.
+smishing,Your KYC is incomplete. Click here to avoid banking restrictions.
+smishing,Your wallet refund is ready. Share your OTP to receive the credit.
+smishing,Your account has been locked. Confirm your PIN with our agent.
+smishing,Your parcel delivery requires an additional payment. Use this link.
+smishing,Your bank account will be suspended unless you confirm your identity.
+smishing,Your credit card reward is expiring. Enter your card details to claim it.
+smishing,Your account security check failed. Share the OTP to continue.
+smishing,Your mobile number will be blocked. Update your banking details here.
+smishing,Your payment is on hold. Verify your bank credentials immediately.
+smishing,Your account access will expire. Click this link to restore it.
+smishing,Your refund cannot be issued until you share your UPI PIN.
+spam,Enjoy our weekend sale with discounts on selected clothing.
+spam,Subscribe to our newsletter for the latest product updates.
+spam,Buy one and get one free on selected items this weekend.
+spam,Explore our new collection at special introductory prices.
+spam,Get exclusive deals on home appliances this festive season.
+spam,Join our loyalty club and enjoy shopping rewards.
+spam,Limited period offer on footwear at participating stores.
+spam,Discover the latest smartphones at attractive prices.
+spam,Enjoy special prices on selected kitchen products.
+spam,Upgrade your home with our seasonal furniture sale.
+spam,Get up to 40 percent off on fashion accessories.
+spam,Register for our free online shopping newsletter.
+spam,Celebrate the festival with exciting store discounts.
+spam,New arrivals are now available at our online store.
+spam,Enjoy complimentary shipping on selected purchases.
+spam,Try our premium membership with a free trial offer.
+spam,Shop our clearance sale before the collection ends.
+spam,Get special discounts on your next restaurant visit.
+spam,Explore holiday packages at promotional prices.
+spam,Refer a friend and enjoy shopping rewards.
+spam,Save more with our monthly shopping membership.
+spam,Enjoy special offers on beauty and personal care products.
+spam,Join our upcoming webinar on digital marketing.
+spam,Register today for our free product demonstration.
+spam,Discover exciting offers on selected electronics.
+spam,Get a discount on your first order with our store.
+spam,Explore our latest collection of watches and accessories.
+spam,Enjoy promotional prices on selected home decor.
+spam,Subscribe today for weekly entertainment updates.
+spam,Take advantage of our seasonal grocery offers.
+spam,Special launch prices are available on our new products.
+spam,Shop our anniversary sale and save on selected items.
+spam,Get exclusive access to our latest fashion catalogue.
+spam,Enjoy promotional offers on weekend dining.
+spam,Discover affordable travel packages for your next holiday.
+spam,Join our rewards programme for member-only offers.
+spam,New courses are available at discounted registration fees.
+spam,Explore our latest range of fitness accessories.
+spam,Enjoy special prices during our end of season sale.
+spam,Get promotional deals on selected beauty products.
+spam,Sign up for updates about upcoming store events.
+spam,Save on selected books during our reading week sale.
+spam,Enjoy discounts on movie tickets this month.
+spam,Discover our new range of home and kitchen products.
+spam,Get special offers on selected sports equipment.
+spam,Join our free online session about career development.
+spam,Shop the latest collection with seasonal price offers.
+spam,Enjoy promotional prices on selected travel accessories.
+spam,Explore our new food menu and introductory offers.
+spam,Subscribe for updates about upcoming promotions.

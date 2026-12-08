@@ -1,0 +1,61 @@
+﻿LABEL,TEXT
+legitimate,Your bank transfer of Rs 2400 has been completed successfully.
+legitimate,Your debit card transaction at the grocery store was approved.
+legitimate,Your credit card payment has been received. Thank you.
+legitimate,Your refund of Rs 560 has been credited to your original payment method.
+legitimate,Your bank statement for September is available in the mobile app.
+legitimate,Your savings account interest has been credited for this quarter.
+legitimate,Your loan application documents have been received for review.
+legitimate,Your monthly loan instalment was paid successfully.
+legitimate,Your subscription renewal payment was completed today.
+legitimate,Your mobile subscription is active until the end of this month.
+legitimate,Your parcel has arrived at the local delivery centre.
+legitimate,Your shipment is scheduled for delivery tomorrow.
+legitimate,Your package has been collected by the delivery partner.
+legitimate,Your delivery address was updated successfully in your order.
+legitimate,Your electricity bill payment has been recorded.
+legitimate,Your broadband payment was received successfully.
+legitimate,Your insurance premium payment has been processed.
+legitimate,Your online purchase payment was completed successfully.
+legitimate,Your wallet balance was updated after the transaction.
+legitimate,Your cashback reward has been added to your account.
+legitimate,Your card replacement request is being processed.
+legitimate,Your bank profile update has been completed successfully.
+legitimate,Your account nominee information was saved successfully.
+legitimate,Your payment receipt is available in your customer account.
+legitimate,Your service request has been assigned to a support representative.
+legitimate,Your recurring deposit payment was collected successfully.
+legitimate,Your tax payment receipt is available for download.
+legitimate,Your train ticket payment was successful and the booking is confirmed.
+legitimate,Your order refund has been approved and is being processed.
+legitimate,Your KYC document submission has been received for verification.
+smishing,Your bank transfer is blocked. Enter your OTP through this link to release it.
+smishing,Your debit card will be suspended. Submit your PIN on this page immediately.
+smishing,Your credit card payment failed. Verify your card number and CVV here.
+smishing,Your refund cannot be processed. Share your UPI PIN to receive the money.
+smishing,Your bank statement is locked. Sign in through this link to restore access.
+smishing,Your savings account will be frozen unless you confirm your password today.
+smishing,Your loan approval is waiting. Pay a processing fee through this suspicious link.
+smishing,Your loan instalment is overdue. Enter your banking password to avoid account closure.
+smishing,Your subscription refund is pending. Provide your card details through this link.
+smishing,Your mobile subscription will be cancelled. Share the OTP to reactivate it.
+smishing,Your parcel is held at the delivery centre. Pay the release fee using this link.
+smishing,Your shipment cannot be delivered. Enter your card details to reschedule it.
+smishing,Your package is awaiting clearance. Pay the outstanding charge immediately through this URL.
+smishing,Your delivery address failed verification. Submit your banking details to correct it.
+smishing,Your electricity connection will be disconnected. Pay through this link immediately.
+smishing,Your broadband account is suspended. Enter your password to restore service.
+smishing,Your insurance payout is blocked. Pay a clearance fee to receive the money.
+smishing,Your online purchase refund failed. Verify your card details through this page.
+smishing,Your wallet balance is frozen. Enter your PIN and OTP to unlock it.
+smishing,Your cashback reward expires today. Sign in using your banking password to claim it.
+smishing,Your replacement card is blocked. Share your OTP to activate the new card.
+smishing,Your bank profile has expired. Confirm your login credentials using this link.
+smishing,Your account nominee update failed. Submit your password to complete verification.
+smishing,Your payment receipt is unavailable. Enter your card CVV to retrieve it.
+smishing,Your service request is on hold. Share the OTP received on your phone to proceed.
+smishing,Your recurring deposit is at risk. Verify your account PIN immediately through this link.
+smishing,Your tax payment is incomplete. Upload your identity and bank details to avoid a penalty.
+smishing,Your train ticket booking is suspended. Pay a verification fee using this link.
+smishing,Your order refund is approved. Provide your UPI PIN to receive the amount.
+smishing,Your KYC verification failed. Send your OTP and banking password to prevent account closure.
