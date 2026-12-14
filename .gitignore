@@ -21,3 +21,25 @@ app_backup_before_hybrid.py
 *_before_*.py
 *_before_*.jsx
 *.backup*
+
+# Local research and temporary datasets
+datasets/email/Phishing_Email.csv
+datasets/url/dataset2.csv
+datasets/url/legitimate_extra.csv
+datasets/url/legitimate_verified.csv
+datasets/url/phishing_url_candidate.csv
+datasets/url/phishing_url_combined.csv
+datasets/url/phishing_url_corrected.csv
+datasets/url/url_features_extracted1.csv
+
+# Local exploratory scripts
+backend/check_url_dataset.py
+backend/collect_legitimate_urls.py
+backend/compare_url_models.py
+backend/prepare_url_dataset.py
+backend/test_url_candidate.py
+backend/verify_legitimate_urls.py
+test_url_candidate.py
+
+# Local model backup
+models/url_random_forest_backup.pkl
