@@ -9,3 +9,15 @@ __pycache__/
 backups/
 app_backup_before_hybrid.py
 .DS_Store
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary backup files
+*_backup*.py
+*_backup*.jsx
+*_before_*.py
+*_before_*.jsx
+*.backup*

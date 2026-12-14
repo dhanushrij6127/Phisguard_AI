@@ -13,7 +13,7 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #090d18;
+  background: #110925;
   color: #e8edf8;
 }
 
@@ -37,7 +37,7 @@ button {
   display: flex;
   flex-direction: column;
   padding: 27px 18px 18px;
-  background: #0d1322;
+  background: #0f1425;
   border-right: 1px solid #1c2639;
 }
 

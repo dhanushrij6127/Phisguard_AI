@@ -1,10 +1,14 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, session
 from flask_cors import CORS
 
 import joblib
 import numpy as np
 import re
 import ipaddress
+import os
+import sqlite3
+from functools import wraps
+from werkzeug.security import generate_password_hash, check_password_hash
 
 from urllib.parse import urlsplit
 
@@ -12,7 +16,162 @@ from backend.url_features import extract_url_features, normalize_url
 
 
 app = Flask(__name__)
-CORS(app)
+
+# Session authentication settings. Replace the development fallback with a
+# strong PHISHGUARD_SECRET_KEY environment variable before deployment.
+app.config.update(
+    SECRET_KEY=os.environ.get(
+        "PHISHGUARD_SECRET_KEY",
+        "change-this-development-secret-before-deployment"
+    ),
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=False,  # Set True when using HTTPS in production.
+)
+
+# Add your frontend origin here if it runs on a different host/port.
+CORS(
+    app,
+    supports_credentials=True,
+    origins=[
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+        "http://127.0.0.1:3000",
+        "http://localhost:3000",
+    ],
+)
+
+DATABASE_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "phishguard_users.db"
+)
+
+
+def get_db_connection():
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.row_factory = sqlite3.Row
+    return connection
+
+
+def initialize_auth_database():
+    with get_db_connection() as connection:
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                password_hash TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+
+
+initialize_auth_database()
+
+
+def login_required(route_function):
+    @wraps(route_function)
+    def wrapped(*args, **kwargs):
+        if not session.get("user_id"):
+            return jsonify({"error": "Please sign in to continue."}), 401
+        return route_function(*args, **kwargs)
+    return wrapped
+
+
+# ==========================================
+# AUTHENTICATION API
+# ==========================================
+
+@app.route("/api/auth/register", methods=["POST"])
+def register():
+    data = request.get_json(silent=True) or {}
+    name = str(data.get("name", "")).strip()
+    email = str(data.get("email", "")).strip().lower()
+    password = data.get("password", "")
+
+    if not name:
+        return jsonify({"error": "Please enter your name."}), 400
+    if (
+        not email
+        or len(email) > 254
+        or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email)
+    ):
+        return jsonify({"error": "Please enter a valid email address."}), 400
+    if not isinstance(password, str) or len(password) < 8:
+        return jsonify({"error": "Password must be at least 8 characters."}), 400
+
+    password_hash = generate_password_hash(password)
+
+    try:
+        with get_db_connection() as connection:
+            cursor = connection.execute(
+                "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+                (name, email, password_hash),
+            )
+            user_id = cursor.lastrowid
+    except sqlite3.IntegrityError:
+        return jsonify({"error": "An account with this email already exists."}), 409
+
+    session.clear()
+    session["user_id"] = user_id
+    session["user_name"] = name
+    session["user_email"] = email
+
+    return jsonify({
+        "message": "Account created successfully.",
+        "user": {"id": user_id, "name": name, "email": email},
+    }), 201
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def login():
+    data = request.get_json(silent=True) or {}
+    email = str(data.get("email", "")).strip().lower()
+    password = data.get("password", "")
+
+    if not email or not isinstance(password, str) or not password:
+        return jsonify({"error": "Please enter your email and password."}), 400
+
+    with get_db_connection() as connection:
+        user = connection.execute(
+            "SELECT id, name, email, password_hash FROM users WHERE email = ?",
+            (email,),
+        ).fetchone()
+
+    if user is None or not check_password_hash(user["password_hash"], password):
+        return jsonify({"error": "Invalid email or password."}), 401
+
+    session.clear()
+    session["user_id"] = user["id"]
+    session["user_name"] = user["name"]
+    session["user_email"] = user["email"]
+
+    return jsonify({
+        "message": "Login successful.",
+        "user": {"id": user["id"], "name": user["name"], "email": user["email"]},
+    }), 200
+
+
+@app.route("/api/auth/me", methods=["GET"])
+def current_user():
+    if not session.get("user_id"):
+        return jsonify({"user": None}), 200
+    return jsonify({
+        "user": {
+            "id": session.get("user_id"),
+            "name": session.get("user_name"),
+            "email": session.get("user_email"),
+        }
+    }), 200
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def logout():
+    session.clear()
+    return jsonify({"message": "Logged out successfully."}), 200
+
 
 
 # ==========================================
@@ -20,7 +179,7 @@ CORS(app)
 # ==========================================
 
 # URL Random Forest model
-saved_data = joblib.load("models/url_random_forest.pkl")
+saved_data = joblib.load("models/url_random_forest_candidate.pkl")
 
 url_model = saved_data["model"]
 url_features = saved_data["features"]
@@ -30,7 +189,38 @@ sms_model = joblib.load(
     "models/sms_linear_svc_calibrated_candidate.pkl"
 )
 
+# Email Phishing Detection Model
+email_model = joblib.load(
+    "models/email_phishing_model_v2.pkl"
+)
 
+# Exact hostnames approved for recognition
+TRUSTED_EXACT_HOSTS = {
+    "chatgpt.com",
+    "lms.calicut.nielit.in",
+    "web.whatsapp.com"
+}
+
+
+def is_recognized_hostname(url):
+
+    try:
+        parsed = urlsplit(url)
+
+        hostname = (parsed.hostname or "").rstrip(".").lower()
+        hostname = hostname.encode("idna").decode("ascii")
+
+        # Only recognise HTTPS on the standard port
+        if parsed.scheme.lower() != "https":
+            return False
+
+        if parsed.port not in (None, 443):
+            return False
+
+        return hostname in TRUSTED_EXACT_HOSTS
+
+    except (ValueError, UnicodeError):
+        return False
 
 # ==========================================
 # URL VALIDATION
@@ -149,10 +339,12 @@ def explain_url(url):
 # URL SCANNING API
 # ==========================================
 
+
 @app.route("/api/scan-url", methods=["POST"])
 def scan_url():
 
     data = request.get_json(silent=True) or {}
+
 
     url = str(data.get("url", "")).strip()
 
@@ -195,17 +387,58 @@ def scan_url():
             class_probabilities.get(1, 0.0) * 100
         )
 
-        result = (
+        # Original ML prediction
+        ml_result = (
             "PHISHING" if prediction == 0 else "LEGITIMATE"
         )
 
-        reasons = explain_url(url)
+        # Check for localhost
+        hostname = (urlsplit(url).hostname or "").lower()
+        is_localhost = hostname == "localhost"
+
+        # Exact hostname recognition
+        recognized_host = is_recognized_hostname(url)
+
+        if is_localhost:
+
+            result = "LEGITIMATE"
+            assessment_source = "Local development address"
+
+            reasons = [
+                "This URL points to localhost, a local development address.",
+                "This classification does not guarantee that the application itself is safe."
+            ]
+
+        elif recognized_host:
+
+            result = "LEGITIMATE"
+            assessment_source = "Exact hostname recognition"
+
+            reasons = [
+                "Hostname exactly matches a configured recognized domain.",
+                "Recognition does not guarantee that every page on this domain is safe."
+            ]
+
+            if ml_result == "PHISHING":
+                reasons.append(
+                    "The Random Forest model flagged this URL, "
+                    "but the exact hostname recognition rule took precedence."
+                )
+
+        else:
+
+            result = ml_result
+            assessment_source = "Random Forest model"
+            reasons = explain_url(url)
 
         return jsonify({
 
             "url": url,
             "normalized_url": normalized_url,
+
             "prediction": result,
+            "ml_prediction": ml_result,
+            "assessment_source": assessment_source,
 
             "phishing_probability": round(
                 phishing_probability, 2
@@ -225,6 +458,7 @@ def scan_url():
         return jsonify({
             "error": "Unable to scan this URL. Please try again."
         }), 500
+
 
 
 # ==========================================
@@ -650,9 +884,49 @@ def scan_sms():
 # START FLASK SERVER
 # ==========================================
 
-if __name__ == "__main__":
 
-    app.run(
-        debug=True,
-        port=5000
-    )
+
+@app.route("/api/scan-email", methods=["POST"])
+def scan_email():
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({"error": "Invalid JSON request"}), 400
+
+    email_text = data.get("email", "")
+
+    if not isinstance(email_text, str) or not email_text.strip():
+        return jsonify({"error": "Please enter email content"}), 400
+
+    email_text = email_text.strip()
+
+    if len(email_text) > 20000:
+        return jsonify({"error": "Email is too long"}), 400
+
+    try:
+        prediction = int(email_model.predict([email_text])[0])
+
+        result = "PHISHING" if prediction == 1 else "SAFE"
+
+        return jsonify({
+            "email": email_text,
+            "prediction": result,
+            "risk_level": "HIGH" if prediction == 1 else "LOW",
+            "message": (
+                "Potential phishing email detected!"
+                if prediction == 1
+                else "No phishing detected by the model."
+            )
+        })
+
+    except Exception:
+        app.logger.exception("Email scanning failed")
+        return jsonify({"error": "Unable to scan email"}), 500
+
+# ==========================================
+# START FLASK SERVER
+# ==========================================
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
+

@@ -1,3 +1,4 @@
+import Login from './Login'
 import { useState, useEffect } from 'react'
 
 import {
@@ -35,6 +36,8 @@ import {
   CircleHelp,
   ChevronRight,
   Trash2,
+  Mail,
+  LogOut,
 } from 'lucide-react'
 
 import './App.css'
@@ -43,6 +46,7 @@ const navigation = [
   { label: 'Overview', icon: LayoutDashboard },
   { label: 'URL Scanner', icon: ScanSearch },
   { label: 'SMS Scanner', icon: MessageSquareText },
+  { label: 'Email Scanner', icon: Mail },
   { label: 'Scan History', icon: History },
   { label: 'Analytics', icon: ChartNoAxesCombined },
 ]
@@ -58,6 +62,7 @@ const pageSubtitles = {
   Overview: 'Monitor suspicious URLs and messages and understand potential online threats.',
   'URL Scanner': 'Check website addresses for potential phishing threats.',
   'SMS Scanner': 'Check text messages for smishing and spam.',
+  'Email Scanner': 'Check email content for potential phishing threats.',
   'Scan History': 'Review every URL and SMS scan in one place.',
   Analytics: 'Combined statistics for URL and SMS scans.',
 }
@@ -171,11 +176,39 @@ const getResultLabel = (prediction) => {
 const truncate = (text, length = 90) =>
   text && text.length > length ? `${text.slice(0, length)}…` : text || ''
 
-const getHistoryLabel = (scan) =>
-  scan.scanType === 'SMS' ? truncate(scan.message) : scan.url
+const getHistoryLabel = (scan) => {
+  if (scan.scanType === 'SMS') return truncate(scan.message)
+  if (scan.scanType === 'EMAIL') return truncate(scan.email)
+  return scan.url
+}
 
 function App() {
   const [activePage, setActivePage] = useState('Overview')
+  const [currentUser, setCurrentUser] = useState({
+  name: 'Demo User',
+  email: 'demo@phishguard.local',
+})
+
+  // Add this function here
+  const handleAuthenticated = (user) => {
+    setCurrentUser(user)
+  }
+
+  // Display the details returned by the Login component.
+  const currentUserName =
+    currentUser?.name ||
+    currentUser?.username ||
+    currentUser?.email?.split('@')[0] ||
+    'User'
+
+  const currentUserEmail = currentUser?.email || ''
+  const userInitials = currentUserName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0].toUpperCase())
+    .join('') || 'U'
+  console.log('PHISHGUARD UPDATED APP IS RUNNING')
   const [url, setUrl] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const [notice, setNotice] = useState('')
@@ -187,6 +220,12 @@ function App() {
   const [smsLoading, setSmsLoading] = useState(false)
   const [smsResult, setSmsResult] = useState(null)
   const [smsNotice, setSmsNotice] = useState('')
+
+    // Email Scanner state
+  const [emailText, setEmailText] = useState('')
+  const [emailLoading, setEmailLoading] = useState(false)
+  const [emailResult, setEmailResult] = useState(null)
+  const [emailNotice, setEmailNotice] = useState('')
 
   const [searchTerm, setSearchTerm] = useState('')
   const [historyFilter, setHistoryFilter] = useState('All')
@@ -214,8 +253,12 @@ function App() {
   // Dashboard statistics (URL + SMS)
   const totalScans = scanHistory.length
 
-  const urlScans = scanHistory.filter(
-    scan => scan.scanType !== 'SMS'
+    const urlScans = scanHistory.filter(
+    scan => scan.scanType === 'URL' || !scan.scanType
+  ).length
+
+  const emailScans = scanHistory.filter(
+    scan => scan.scanType === 'EMAIL'
   ).length
 
   const smsScans = scanHistory.filter(
@@ -262,6 +305,7 @@ function App() {
         'http://127.0.0.1:5000/api/scan-url',
         {
           method: 'POST',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
           },
@@ -320,6 +364,7 @@ function App() {
         'http://127.0.0.1:5000/api/scan-sms',
         {
           method: 'POST',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
           },
@@ -364,6 +409,97 @@ function App() {
     }
   }
 
+  // Log out and return to the login screen.
+
+  // Scan Email through Flask backend
+  const handleEmailScan = async (event) => {
+    event.preventDefault()
+
+    if (!emailText.trim()) {
+      setEmailNotice('Please enter email content to continue.')
+      return
+    }
+
+    setEmailLoading(true)
+    setEmailNotice('')
+    setEmailResult(null)
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:5000/api/scan-email',
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: emailText.trim(),
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Unable to scan email.')
+      }
+
+      // Convert backend SAFE into the frontend's LEGITIMATE label.
+      const normalized = {
+        ...data,
+        prediction:
+          String(data.prediction).toUpperCase() === 'SAFE'
+            ? 'LEGITIMATE'
+            : String(data.prediction).toUpperCase(),
+        email: emailText.trim(),
+      }
+
+      setEmailResult(normalized)
+
+      const newScan = {
+        ...normalized,
+        scanType: 'EMAIL',
+        id: `${Date.now()}-${Math.random()}`,
+        scannedAt: new Date().toISOString(),
+      }
+
+      setScanHistory(previous => [
+        newScan,
+        ...previous,
+      ])
+
+    } catch (error) {
+      setEmailNotice(
+        error.message || 'Unable to connect to the backend.'
+      )
+    } finally {
+      setEmailLoading(false)
+    }
+  }
+
+  const handleLogout = () => {
+    setCurrentUser(null)
+    setActivePage('Overview')
+    setMenuOpen(false)
+
+    // Clear temporary scanner state, but preserve scan history.
+    setUrl('')
+    setNotice('')
+    setLoading(false)
+    setScanResult(null)
+    setSmsMessage('')
+    setSmsNotice('')
+    setSmsLoading(false)
+    setSmsResult(null)
+    setEmailText('')
+    setEmailNotice('')
+    setEmailLoading(false)
+    setEmailResult(null)
+    setSearchTerm('')
+    setHistoryFilter('All')
+  }
+
   // Clear history
   const handleClearHistory = () => {
     if (
@@ -374,6 +510,12 @@ function App() {
       setScanHistory([])
       setScanResult(null)
       setSmsResult(null)
+      setScanHistory([])
+      setScanResult(null)
+      setSmsResult(null)
+      setEmailResult(null)
+      setSearchTerm('')
+      setHistoryFilter('All')
       setSearchTerm('')
       setHistoryFilter('All')
     }
@@ -388,7 +530,7 @@ function App() {
     return `${year}-${month}-${day}`
   }
 
-  // Seven-day scan activity (URL and SMS stacked)
+    // Seven-day scan activity (URL, SMS and Email)
   const threatActivity = Array.from(
     { length: 7 },
     (_, index) => {
@@ -407,8 +549,15 @@ function App() {
         day: date.toLocaleDateString('en-US', {
           weekday: 'short',
         }),
-        url: dayScans.filter(scan => scan.scanType !== 'SMS').length,
-        sms: dayScans.filter(scan => scan.scanType === 'SMS').length,
+        url: dayScans.filter(
+          scan => !scan.scanType || scan.scanType === 'URL'
+        ).length,
+        sms: dayScans.filter(
+          scan => scan.scanType === 'SMS'
+        ).length,
+        email: dayScans.filter(
+          scan => scan.scanType === 'EMAIL'
+        ).length,
       }
     }
   )
@@ -421,9 +570,10 @@ function App() {
     { name: 'Legitimate', value: legitimateScans },
   ].filter(item => item.value > 0)
 
-  // Search and filter history (URL and SMS text)
-  const filteredHistory = scanHistory.filter(scan => {
-    const matchesSearch = `${scan.url || ''} ${scan.message || ''}`
+  // Search and filter history (URL, SMS and Email)
+const filteredHistory = scanHistory.filter(scan => {
+  const matchesSearch =
+    `${scan.url || ''} ${scan.message || ''} ${scan.email || ''}`
       .toLowerCase()
       .includes(searchTerm.toLowerCase())
 
@@ -443,14 +593,19 @@ function App() {
 
   // SMS result details
   const smsScores = getModelScores(smsResult)
-  const smsIndicators = getIndicators(smsResult)
-  const smsRisk = getRiskCategory(smsResult)
+const smsIndicators = getIndicators(smsResult)
+const smsRisk = getRiskCategory(smsResult)
 
-  return (
-    <div className="app-shell">
 
-      {/* Sidebar */}
-      <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+// Login temporarily bypassed for local development.
+
+// Show the dashboard after successful login
+return (
+  <div className="app-shell">
+
+    {/* Sidebar */}
+    <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+
 
         <div className="brand">
           <div className="brand-icon">
@@ -526,13 +681,22 @@ function App() {
           
 
           <div className="profile">
-            <div className="profile-avatar">PG</div>
+            <div className="profile-avatar">{userInitials}</div>
 
-            <div>
-              <strong>PhishGuard User</strong>
-              <span>Personal workspace</span>
+            <div className="profile-details">
+              <strong>{currentUserName}</strong>
+              <span>{currentUserEmail || 'Personal workspace'}</span>
             </div>
           </div>
+
+          <button
+            type="button"
+            className="logout-button"
+            onClick={handleLogout}
+          >
+            <LogOut size={17} />
+            <span>Logout</span>
+          </button>
 
         </div>
       </aside>
@@ -573,7 +737,7 @@ function App() {
 
             
 
-            <div className="top-avatar">PG</div>
+            <div className="top-avatar" title={currentUserName}>{userInitials}</div>
 
           </div>
         </header>
@@ -663,65 +827,91 @@ function App() {
                 </p>
               )}
 
-              {/* URL Scan Result */}
-              {scanResult && (
-                <div
-                  className={`scan-result ${
-                    scanResult.prediction === 'PHISHING'
-                      ? 'result-danger'
-                      : 'result-safe'
-                  }`}
-                >
+             
+{/* URL Scan Result */}
+{scanResult && (
+  <div
+    className={`scan-result ${
+      scanResult.prediction === 'PHISHING'
+        ? 'result-danger'
+        : 'result-safe'
+    }`}
+  >
+    <div className="result-header">
+      <div>
+        <span className="result-eyebrow">
+          ANALYSIS COMPLETE
+        </span>
+        <h3>URL Scan Result</h3>
+      </div>
 
-                  <div className="result-header">
+      <span className="result-status">
+        {scanResult.prediction === 'PHISHING'
+          ? 'PHISHING DETECTED'
+          : 'LEGITIMATE'}
+      </span>
+    </div>
 
-                    <div>
-                      <span className="result-eyebrow">
-                        ANALYSIS COMPLETE
-                      </span>
+    <div className="result-url">
+      <span>SCANNED URL</span>
+      <p>{scanResult.url}</p>
+    </div>
 
-                      <h3>URL Scan Result</h3>
-                    </div>
+    <div className="sms-risk">
+      <span>FINAL CLASSIFICATION</span>
+      <strong>{scanResult.prediction}</strong>
+    </div>
 
-                    <span className="result-status">
-                      {scanResult.prediction === 'PHISHING'
-                        ? 'PHISHING DETECTED'
-                        : 'LEGITIMATE'}
-                    </span>
+    <div className="sms-risk">
+      <span>RANDOM FOREST PREDICTION</span>
+      <strong>{scanResult.ml_prediction || scanResult.prediction}</strong>
+    </div>
 
-                  </div>
+    <div className="sms-risk">
+      <span>ASSESSMENT METHOD</span>
+      <strong>
+        {scanResult.assessment_source || 'Random Forest model'}
+      </strong>
+    </div>
 
-                  <div className="result-url">
-                    <span>SCANNED URL</span>
-                    <p>{scanResult.url}</p>
-                  </div>
+    <p className="sms-section-title">
+      Random Forest model probabilities
+    </p>
 
-                  <div className="result-probabilities">
+    <div className="result-probabilities">
+      <div className="probability-card phishing-prob">
+        <span>Phishing Probability</span>
+        <h2>
+          {Number(scanResult.phishing_probability).toFixed(2)}%
+        </h2>
+      </div>
 
-                    <div className="probability-card phishing-prob">
-                      <span>Phishing Probability</span>
-                      <h2>
-                        {Number(scanResult.phishing_probability).toFixed(2)}%
-                      </h2>
-                    </div>
+      <div className="probability-card legitimate-prob">
+        <span>Legitimate Probability</span>
+        <h2>
+          {Number(scanResult.legitimate_probability).toFixed(2)}%
+        </h2>
+      </div>
+    </div>
 
-                    <div className="probability-card legitimate-prob">
-                      <span>Legitimate Probability</span>
-                      <h2>
-                        {Number(scanResult.legitimate_probability).toFixed(2)}%
-                      </h2>
-                    </div>
+    {scanResult.reasons?.length > 0 && (
+      <div className="result-url">
+        <span>EXPLANATION</span>
+        <ul>
+          {scanResult.reasons.map((reason, index) => (
+            <li key={index}>{reason}</li>
+          ))}
+        </ul>
+      </div>
+    )}
 
-                  </div>
-
-                  <p className="result-disclaimer">
-                    Model-estimated probabilities. This result does not
-                    guarantee that a website is safe or malicious.
-                  </p>
-
-                </div>
-              )}
-
+    <p className="result-disclaimer">
+      Model-estimated probabilities. The final assessment may
+      include additional hostname recognition rules. This result
+      does not guarantee that a website is safe or malicious.
+    </p>
+  </div>
+)}
               <div className="scanner-footnote">
                 <LockKeyhole size={13} />
                 URL-only analysis · Do not enter passwords or private information
@@ -894,6 +1084,118 @@ function App() {
           )}
 
           {/* Overview: statistics and charts */}
+
+
+          {/* Email Scanner page */}
+          {activePage === 'Email Scanner' && (
+            <section className="scanner-panel">
+
+              <div className="scanner-heading">
+                <div className="scanner-icon">
+                  <Mail size={22} />
+                </div>
+
+                <div>
+                  <h2>Scan a suspicious Email</h2>
+                  <p>
+                    Check email content for potential phishing threats.
+                  </p>
+                </div>
+
+                <span className="scanner-tag">
+                  EMAIL ANALYSIS
+                </span>
+              </div>
+
+              <form
+                className="sms-form"
+                onSubmit={handleEmailScan}
+              >
+                <div className="sms-input-wrap">
+                  <textarea
+                    rows={8}
+                    maxLength={20000}
+                    value={emailText}
+                    onChange={event => {
+                      setEmailText(event.target.value)
+                      setEmailNotice('')
+                    }}
+                    placeholder="Paste the email subject and message content here..."
+                  />
+                </div>
+
+                <div className="sms-form-footer">
+                  <span className="sms-counter">
+                    {emailText.length} / 20000 characters
+                  </span>
+
+                  <button
+                    type="submit"
+                    className="scan-button"
+                    disabled={emailLoading}
+                  >
+                    <Mail size={18} />
+                    {emailLoading ? 'Analyzing...' : 'Analyze Email'}
+                  </button>
+                </div>
+              </form>
+
+              {emailNotice && (
+                <p className="scanner-notice">
+                  {emailNotice}
+                </p>
+              )}
+
+              {/* Email Scan Result */}
+              {emailResult && (
+                <div
+                  className={`scan-result ${
+                    getResultClass(emailResult.prediction)
+                  }`}
+                >
+                  <div className="result-header">
+                    <div>
+                      <span className="result-eyebrow">
+                        ANALYSIS COMPLETE
+                      </span>
+                      <h3>Email Scan Result</h3>
+                    </div>
+
+                    <span className="result-status">
+                      {getResultLabel(emailResult.prediction)}
+                    </span>
+                  </div>
+
+                  <div className="result-url">
+                    <span>SCANNED EMAIL CONTENT</span>
+                    <p>{emailResult.email}</p>
+                  </div>
+
+                  <div className="sms-risk">
+                    <span>RISK LEVEL</span>
+                    <strong>{emailResult.risk_level}</strong>
+                  </div>
+
+                  <div className="result-url">
+                    <span>ANALYSIS MESSAGE</span>
+                    <p>{emailResult.message}</p>
+                  </div>
+
+                  <p className="result-disclaimer">
+                    Model-based results. This analysis does not
+                    guarantee that an email is safe or malicious.
+                  </p>
+                </div>
+              )}
+
+              <div className="scanner-footnote">
+                <LockKeyhole size={13} />
+                Email-only analysis · Do not paste passwords, OTPs or private information
+              </div>
+
+            </section>
+          )}
+
           {activePage === 'Overview' && (
             <>
               <section className="stats-grid">
@@ -997,6 +1299,15 @@ function App() {
                             name="SMS"
                             stackId="scans"
                             fill="#a78bfa"
+                            radius={[6, 6, 0, 0]}
+                            isAnimationActive={false}
+                          />
+
+                                                    <Bar
+                            dataKey="email"
+                            name="Email"
+                            stackId="scans"
+                            fill="#34d399"
                             radius={[6, 6, 0, 0]}
                             isAnimationActive={false}
                           />
@@ -1207,7 +1518,7 @@ function App() {
                   </div>
                   <div>
                     <h4>No scans yet</h4>
-                    <p>Your URL and SMS analysis history will appear here.</p>
+                    <p>Your URL, SMS and Email analysis history will appear here.</p>
                   </div>
                 </div>
               ) : activePage === 'Scan History' && filteredHistory.length === 0 ? (

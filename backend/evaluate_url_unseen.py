@@ -157,3 +157,79 @@ print(confusion_matrix(
 print("\nHostname overlap check:", "PASSED" if not train_groups.intersection(test_groups) else "FAILED")
 
 print("\nEvaluation completed. Existing saved model was not modified.")
+
+
+# Test the previously misclassified Hugging Face URL
+test_url = "https://huggingface.co/datasets/ansulev/phishing-email-dataset/blob/main/Phishing_Email.csv?utm_source=chatgpt.com"
+
+test_features = extract_url_features(test_url)
+test_input = np.array(
+    [[test_features[name] for name in feature_names]],
+    dtype=float
+)
+
+prediction = model.predict(test_input)[0]
+probabilities = model.predict_proba(test_input)[0]
+
+print("\n========== HUGGING FACE TEST ==========")
+print("URL:", test_url)
+print("Prediction:", "LEGITIMATE" if prediction == 1 else "PHISHING")
+print("Phishing probability:", round(probabilities[0] * 100, 2), "%")
+print("Legitimate probability:", round(probabilities[1] * 100, 2), "%")
+
+print("\n========== URL FEATURE COMPARISON ==========")
+
+test_urls = [
+    "https://huggingface.co",
+    "https://huggingface.co/datasets",
+    "https://huggingface.co/datasets/ansulev/phishing-email-dataset/blob/main/Phishing_Email.csv?utm_source=chatgpt.com"
+]
+
+for url in test_urls:
+    features = extract_url_features(url)
+
+    input_data = np.array(
+        [[features[name] for name in feature_names]],
+        dtype=float
+    )
+
+    prediction = model.predict(input_data)[0]
+    probabilities = model.predict_proba(input_data)[0]
+
+    print("\nURL:", url)
+    print("Prediction:", "LEGITIMATE" if prediction == 1 else "PHISHING")
+    print("Phishing probability:", round(probabilities[0] * 100, 2), "%")
+
+print("\n========== TOP MODEL FEATURES ==========")
+
+importance = sorted(
+    zip(feature_names, model.feature_importances_),
+    key=lambda item: item[1],
+    reverse=True
+)
+
+for name, score in importance:
+    print(name, ":", round(score, 4))
+
+print("\n========== FEATURE VALUE COMPARISON ==========")
+
+urls_to_compare = [
+    "https://huggingface.co",
+    "https://huggingface.co/datasets",
+    "https://huggingface.co/datasets/ansulev/phishing-email-dataset/blob/main/Phishing_Email.csv?utm_source=chatgpt.com"
+]
+
+feature_data = {
+    url: extract_url_features(url)
+    for url in urls_to_compare
+}
+
+for name in feature_names:
+    values = [feature_data[url][name] for url in urls_to_compare]
+
+    if len(set(values)) > 1:
+        print(f"{name}:")
+        print("  Homepage:", values[0])
+        print("  Datasets:", values[1])
+        print("  Full URL:", values[2])
+
